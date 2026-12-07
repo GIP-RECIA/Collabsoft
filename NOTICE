@@ -27,7 +27,6 @@ This project includes:
   AspectJ Weaver under Eclipse Public License - v 2.0
   AssertJ Core under Apache-2.0
   Awaitility under Apache 2.0
-  Bouncy Castle Provider under Bouncy Castle Licence
   Byte Buddy (without dependencies) under Apache License, Version 2.0
   Byte Buddy agent under Apache License, Version 2.0
   ClassGraph under The MIT License (MIT)
@@ -59,8 +58,6 @@ This project includes:
   Jakarta Validation API under Apache License 2.0
   Jakarta XML Binding API under Eclipse Distribution License - v 1.0
   jakarta.transaction API under EPL 2.0 or GPL2 w/ CPE
-  JASYPT: Java Simplified Encryption under The Apache Software License, Version 2.0
-  javax.annotation API under CDDL + GPLv2 with classpath exception
   javax.inject under The Apache Software License, Version 2.0
   JAXB Core under Eclipse Distribution License - v 1.0
   JAXB Runtime under Eclipse Distribution License - v 1.0
@@ -92,7 +89,6 @@ This project includes:
   mockito-core under MIT
   mockito-junit-jupiter under MIT
   MySQL Connector/J under The GNU General Public License, v2 with Universal FOSS Exception, v1.0
-  Objenesis under Apache License, Version 2.0
   org.apiguardian:apiguardian-api under The Apache License, Version 2.0
   org.opentest4j:opentest4j under The Apache License, Version 2.0
   org.xmlunit:xmlunit-core under The Apache Software License, Version 2.0
@@ -168,5 +164,4 @@ This project includes:
   tomcat-embed-el under Apache License, Version 2.0
   tomcat-embed-websocket under Apache License, Version 2.0
   TXW2 Runtime under Eclipse Distribution License - v 1.0
-  uPortal under The Apache License, Version 2.0
 
