@@ -20,18 +20,15 @@ import fr.recia.collabsoft.web.filter.CsrfCookieFilter;
 import fr.recia.notifications.soffit_java_client.SoffitJwtAuthenticationFilter;
 import fr.recia.notifications.soffit_java_client.SoffitJwtValidator;
 import lombok.extern.slf4j.Slf4j;
-import org.apereo.portal.soffit.security.SoffitApiAuthenticationManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.SessionManagementConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -58,12 +55,6 @@ public class SecurityConfiguration {
     return new SoffitJwtAuthenticationFilter(validator);
   }
 
-
-  @Bean
-  public AuthenticationManager authenticationManager() {
-    return new SoffitApiAuthenticationManager();
-  }
-
   @Bean
   SecurityFilterChain securityFilterChain(HttpSecurity http, SoffitJwtAuthenticationFilter filter) {
 
@@ -83,12 +74,12 @@ public class SecurityConfiguration {
       .anyRequest().denyAll()
     );
 
-   http .sessionManagement(session -> session
+    http.sessionManagement(session -> session
       .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
       .sessionFixation(SessionManagementConfigurer.SessionFixationConfigurer::newSession
       )
     ).addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class);
-   http.addFilterBefore(new CsrfCookieFilter(), CsrfFilter.class);
+    http.addFilterBefore(new CsrfCookieFilter(), CsrfFilter.class);
 
 
     return http.build();
